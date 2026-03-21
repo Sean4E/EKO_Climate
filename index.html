@@ -3,1572 +3,386 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EKO Climate Futures — Partner Proposal 2026–2029</title>
+<title>EKO Climate Futures — Project Summary</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --black: #080c0a;
-    --forest: #0d1f14;
-    --moss: #1a3320;
-    --leaf: #2d5e3a;
-    --sage: #4a8c5c;
-    --mint: #7ec99a;
-    --gold: #c8a84b;
-    --amber: #e8b84b;
-    --cream: #f0ead6;
-    --fog: #b8c4b0;
-    --white: #f5f2ea;
-    --red-rust: #c24c2a;
-    --ice: #a8c4d4;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--black);
-    color: var(--cream);
-    font-family: 'Outfit', sans-serif;
-    font-weight: 300;
-    line-height: 1.7;
-    overflow-x: hidden;
-  }
-
-  /* ——— NOISE TEXTURE ——— */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.4;
-  }
-
-  /* ——— HERO ——— */
-  .hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    position: relative;
-    overflow: hidden;
-    background: var(--forest);
-  }
-
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background: 
-      radial-gradient(ellipse 80% 60% at 15% 80%, rgba(45,94,58,0.35) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 40% at 85% 20%, rgba(200,168,75,0.12) 0%, transparent 55%),
-      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(8,12,10,0.6) 0%, transparent 80%);
-  }
-
-  /* Animated rings */
-  .ring {
-    position: absolute;
-    border-radius: 50%;
-    border: 1px solid rgba(126,201,154,0.08);
-    animation: expand 12s ease-in-out infinite;
-  }
-  .ring:nth-child(1) { width: 400px; height: 400px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 0s; }
-  .ring:nth-child(2) { width: 700px; height: 700px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 3s; }
-  .ring:nth-child(3) { width: 1000px; height: 1000px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 6s; }
-  .ring:nth-child(4) { width: 1300px; height: 1300px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 9s; }
-
-  @keyframes expand {
-    0%, 100% { opacity: 0; transform: translate(-50%,-50%) scale(0.95); }
-    50% { opacity: 1; transform: translate(-50%,-50%) scale(1.05); }
-  }
-
-  nav {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 2rem 4rem;
-    border-bottom: 1px solid rgba(126,201,154,0.1);
-  }
-
-  .nav-logo {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    color: var(--mint);
-    text-transform: uppercase;
-  }
-
-  .nav-badge {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--gold);
-    letter-spacing: 0.15em;
-    border: 1px solid rgba(200,168,75,0.3);
-    padding: 0.4rem 0.9rem;
-    border-radius: 2px;
-  }
-
-  .hero-content {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 4rem;
-    max-width: 1100px;
-  }
-
-  .hero-eyebrow {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.25em;
-    color: var(--mint);
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .hero-eyebrow::after {
-    content: '';
-    width: 60px;
-    height: 1px;
-    background: var(--mint);
-    opacity: 0.5;
-  }
-
-  .hero-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3.5rem, 8vw, 7.5rem);
-    font-weight: 900;
-    line-height: 0.95;
-    letter-spacing: -0.02em;
-    margin-bottom: 1rem;
-    color: var(--white);
-  }
-
-  .hero-title em {
-    font-style: italic;
-    color: var(--mint);
-  }
-
-  .hero-sub {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.4rem, 3vw, 2.2rem);
-    font-style: italic;
-    font-weight: 400;
-    color: var(--gold);
-    margin-bottom: 3rem;
-    line-height: 1.3;
-  }
-
-  .hero-desc {
-    font-size: 1.05rem;
-    color: var(--fog);
-    max-width: 680px;
-    line-height: 1.8;
-    margin-bottom: 3rem;
-  }
-
-  .hero-meta {
-    display: flex;
-    gap: 3rem;
-    flex-wrap: wrap;
-  }
-
-  .meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-  }
-
-  .meta-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    color: var(--sage);
-    text-transform: uppercase;
-  }
-
-  .meta-value {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--cream);
-  }
-
-  .hero-bottom {
-    position: relative;
-    z-index: 10;
-    padding: 2rem 4rem;
-    border-top: 1px solid rgba(126,201,154,0.1);
-    display: flex;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-
-  .partner-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
-    color: var(--fog);
-    padding: 0.5rem 1rem;
-    border: 1px solid rgba(184,196,176,0.2);
-    border-radius: 2px;
-  }
-
-  /* ——— SECTIONS ——— */
-  section {
-    padding: 6rem 4rem;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .section-full {
-    max-width: none;
-    padding: 0;
-  }
-
-  .section-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.25em;
-    color: var(--mint);
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-  }
-
-  .section-label::before {
-    content: '';
-    width: 2rem;
-    height: 1px;
-    background: var(--mint);
-  }
-
-  h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    font-weight: 700;
-    line-height: 1.15;
-    margin-bottom: 2.5rem;
-    color: var(--white);
-  }
-
-  h2 em {
-    font-style: italic;
-    color: var(--mint);
-  }
-
-  h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-    color: var(--cream);
-  }
-
-  p {
-    color: var(--fog);
-    margin-bottom: 1.2rem;
-    font-size: 1rem;
-    line-height: 1.8;
-  }
-
-  strong { color: var(--cream); font-weight: 500; }
-
-  /* ——— DIVIDER ——— */
-  .divider {
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(126,201,154,0.2), transparent);
-    margin: 0 4rem;
-    width: calc(100% - 8rem);
-  }
-
-  /* ——— THE CONCEPT BLOCK ——— */
-  .concept-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .concept-statement {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem;
-    font-style: italic;
-    line-height: 1.5;
-    color: var(--cream);
-    border-left: 2px solid var(--mint);
-    padding-left: 2rem;
-    margin-bottom: 2.5rem;
-  }
-
-  .concept-points {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-  }
-
-  .concept-points li {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    color: var(--fog);
-    font-size: 0.97rem;
-  }
-
-  .concept-points li::before {
-    content: '—';
-    color: var(--mint);
-    flex-shrink: 0;
-    margin-top: 0.05em;
-  }
-
-  /* ——— SEASONS ——— */
-  .seasons-band {
-    background: var(--forest);
-    border-top: 1px solid rgba(126,201,154,0.1);
-    border-bottom: 1px solid rgba(126,201,154,0.1);
-    padding: 5rem 4rem;
-  }
-
-  .seasons-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    margin-top: 3rem;
-  }
-
-  .season-card {
-    padding: 2.5rem 2rem;
-    border-right: 1px solid rgba(126,201,154,0.12);
-    position: relative;
-    transition: background 0.4s ease;
-  }
-
-  .season-card:last-child { border-right: none; }
-  .season-card:hover { background: rgba(45,94,58,0.15); }
-
-  .season-icon {
-    font-size: 2rem;
-    margin-bottom: 1.2rem;
-    display: block;
-  }
-
-  .season-name {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.2em;
-    color: var(--sage);
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-
-  .season-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--cream);
-    margin-bottom: 1rem;
-  }
-
-  .season-desc {
-    font-size: 0.88rem;
-    color: var(--fog);
-    line-height: 1.7;
-  }
-
-  .season-card.stability { border-top: 2px solid var(--ice); }
-  .season-card.disruption { border-top: 2px solid var(--amber); }
-  .season-card.collapse { border-top: 2px solid var(--red-rust); }
-  .season-card.regeneration { border-top: 2px solid var(--mint); }
-
-  /* ——— YEARS ——— */
-  .years-container {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .year-block {
-    display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: 0;
-    border-top: 1px solid rgba(126,201,154,0.12);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .year-block:last-child { border-bottom: 1px solid rgba(126,201,154,0.12); }
-
-  .year-block::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: var(--mint);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .year-block:hover::before { opacity: 1; }
-
-  .year-label-col {
-    padding: 3.5rem 2.5rem;
-    border-right: 1px solid rgba(126,201,154,0.12);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    background: rgba(13,31,20,0.3);
-  }
-
-  .year-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 3.5rem;
-    font-weight: 900;
-    color: rgba(45,94,58,0.4);
-    line-height: 1;
-    margin-bottom: 0.5rem;
-  }
-
-  .year-range {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    color: var(--sage);
-  }
-
-  .year-theme {
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem;
-    font-style: italic;
-    color: var(--mint);
-    margin-top: 1rem;
-    line-height: 1.3;
-  }
-
-  .year-content {
-    padding: 3.5rem;
-  }
-
-  .year-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 0.8rem;
-  }
-
-  .year-tagline {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-  }
-
-  .year-body { color: var(--fog); font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.8rem; }
-
-  .activity-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.8rem;
-    margin-bottom: 2rem;
-  }
-
-  .activity-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.8rem;
-    font-size: 0.88rem;
-    color: var(--fog);
-  }
-
-  .activity-item .dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--mint);
-    flex-shrink: 0;
-    margin-top: 0.55em;
-  }
-
-  .change-tag {
-    display: inline-block;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    padding: 0.35rem 0.8rem;
-    border-radius: 2px;
-    margin-right: 0.5rem;
-    margin-bottom: 0.5rem;
-    text-transform: uppercase;
-  }
-
-  .tag-conceptual { background: rgba(168,196,212,0.1); color: var(--ice); border: 1px solid rgba(168,196,212,0.3); }
-  .tag-behavioural { background: rgba(200,168,75,0.1); color: var(--amber); border: 1px solid rgba(200,168,75,0.3); }
-  .tag-organisational { background: rgba(126,201,154,0.1); color: var(--mint); border: 1px solid rgba(126,201,154,0.3); }
-  .tag-enduring { background: rgba(194,76,42,0.1); color: #e8876a; border: 1px solid rgba(194,76,42,0.3); }
-
-  /* ——— TEAM ——— */
-  .team-band {
-    background: var(--forest);
-    border-top: 1px solid rgba(126,201,154,0.1);
-    border-bottom: 1px solid rgba(126,201,154,0.1);
-  }
-
-  .team-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: rgba(126,201,154,0.08);
-    margin-top: 3rem;
-  }
-
-  .team-card {
-    background: var(--forest);
-    padding: 2.5rem;
-    transition: background 0.3s ease;
-  }
-
-  .team-card:hover { background: rgba(45,94,58,0.2); }
-
-  .team-role {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.2em;
-    color: var(--sage);
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-
-  .team-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--cream);
-    margin-bottom: 0.5rem;
-  }
-
-  .team-desc {
-    font-size: 0.87rem;
-    color: var(--fog);
-    line-height: 1.65;
-  }
-
-  .team-card.required {
-    border-top: 2px solid var(--gold);
-  }
-
-  .team-card.required .team-role {
-    color: var(--gold);
-  }
-
-  .required-note {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.6rem;
-    color: var(--amber);
-    letter-spacing: 0.1em;
-    margin-top: 0.8rem;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .required-note::before {
-    content: '◆';
-    font-size: 0.5rem;
-  }
-
-  /* ——— CHANGE FRAMEWORK ——— */
-  .change-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    margin-top: 2.5rem;
-  }
-
-  .change-card {
-    background: rgba(13,31,20,0.5);
-    border: 1px solid rgba(126,201,154,0.12);
-    padding: 2.5rem;
-    border-radius: 3px;
-    transition: border-color 0.3s ease;
-  }
-
-  .change-card:hover { border-color: rgba(126,201,154,0.35); }
-
-  .change-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 3rem;
-    font-weight: 900;
-    color: rgba(45,94,58,0.35);
-    line-height: 1;
-    margin-bottom: 0.5rem;
-  }
-
-  .change-title {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--cream);
-    margin-bottom: 0.8rem;
-  }
-
-  .change-body {
-    font-size: 0.9rem;
-    color: var(--fog);
-    line-height: 1.75;
-  }
-
-  /* ——— GRANT ALIGNMENT ——— */
-  .criteria-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 2.5rem;
-    font-size: 0.9rem;
-  }
-
-  .criteria-table th {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--sage);
-    text-align: left;
-    padding: 1rem 1.5rem;
-    border-bottom: 1px solid rgba(126,201,154,0.2);
-  }
-
-  .criteria-table td {
-    padding: 1.2rem 1.5rem;
-    border-bottom: 1px solid rgba(126,201,154,0.08);
-    color: var(--fog);
-    vertical-align: top;
-    line-height: 1.65;
-  }
-
-  .criteria-table tr:hover td { background: rgba(45,94,58,0.08); }
-
-  .criteria-table td:first-child {
-    font-family: 'Outfit', sans-serif;
-    font-weight: 500;
-    color: var(--cream);
-    white-space: nowrap;
-    width: 220px;
-  }
-
-  .score-pill {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--mint);
-    border: 1px solid rgba(126,201,154,0.3);
-    padding: 0.25rem 0.6rem;
-    border-radius: 20px;
-    white-space: nowrap;
-  }
-
-  .criteria-table td:last-child {
-    text-align: right;
-    width: 80px;
-  }
-
-  /* ——— BUDGET ——— */
-  .budget-band {
-    background: rgba(13,31,20,0.6);
-    border-top: 1px solid rgba(126,201,154,0.1);
-    border-bottom: 1px solid rgba(126,201,154,0.1);
-  }
-
-  .budget-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    border: 1px solid rgba(126,201,154,0.12);
-    margin-top: 3rem;
-  }
-
-  .budget-col {
-    padding: 2rem;
-    border-right: 1px solid rgba(126,201,154,0.12);
-  }
-
-  .budget-col:last-child { border-right: none; }
-
-  .budget-period {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    color: var(--sage);
-    text-transform: uppercase;
-    margin-bottom: 0.8rem;
-  }
-
-  .budget-amount {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    font-weight: 900;
-    color: var(--cream);
-    margin-bottom: 0.3rem;
-    line-height: 1;
-  }
-
-  .budget-note {
-    font-size: 0.8rem;
-    color: var(--fog);
-    line-height: 1.5;
-    margin-top: 0.8rem;
-  }
-
-  .budget-items {
-    list-style: none;
-    margin-top: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .budget-items li {
-    font-size: 0.8rem;
-    color: var(--fog);
-    display: flex;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid rgba(126,201,154,0.06);
-  }
-
-  .budget-items li span { color: var(--cream); }
-
-  /* ——— PARTNERS ——— */
-  .partners-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-top: 3rem;
-  }
-
-  .partner-card {
-    border: 1px solid rgba(126,201,154,0.12);
-    padding: 2rem;
-    border-radius: 2px;
-    transition: border-color 0.3s, background 0.3s;
-  }
-
-  .partner-card:hover {
-    border-color: rgba(126,201,154,0.3);
-    background: rgba(45,94,58,0.08);
-  }
-
-  .partner-type {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.18em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-
-  .partner-name {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--cream);
-    margin-bottom: 0.5rem;
-  }
-
-  .partner-desc {
-    font-size: 0.85rem;
-    color: var(--fog);
-    line-height: 1.6;
-  }
-
-  /* ——— LEGACY ——— */
-  .legacy-band {
-    background: var(--moss);
-    padding: 7rem 4rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .legacy-band::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(200,168,75,0.08), transparent);
-  }
-
-  .legacy-inner { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }
-
-  .legacy-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 3rem;
-    margin-top: 3.5rem;
-  }
-
-  .legacy-item { }
-
-  .legacy-year {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 0.8rem;
-  }
-
-  .legacy-statement {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--cream);
-    line-height: 1.35;
-    margin-bottom: 0.8rem;
-  }
-
-  .legacy-desc {
-    font-size: 0.88rem;
-    color: var(--fog);
-    line-height: 1.7;
-  }
-
-  /* ——— CTA ——— */
-  .cta-band {
-    padding: 6rem 4rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .cta-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 4vw, 3rem);
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 1.5rem;
-    line-height: 1.2;
-  }
-
-  .cta-body {
-    color: var(--fog);
-    margin-bottom: 3rem;
-    max-width: 560px;
-    line-height: 1.8;
-  }
-
-  .cta-contacts {
-    display: flex;
-    gap: 3rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 3rem;
-  }
-
-  .contact-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  .contact-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.18em;
-    color: var(--sage);
-    text-transform: uppercase;
-  }
-
-  .contact-name {
-    font-weight: 500;
-    color: var(--cream);
-  }
-
-  .contact-email {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--mint);
-  }
-
-  .deadline-box {
-    border: 1px solid rgba(200,168,75,0.3);
-    background: rgba(200,168,75,0.05);
-    padding: 1.5rem 3rem;
-    border-radius: 3px;
-    text-align: center;
-  }
-
-  .deadline-label {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    color: var(--gold);
-    text-transform: uppercase;
-    margin-bottom: 0.3rem;
-  }
-
-  .deadline-date {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--amber);
-  }
-
-  /* ——— FOOTER ——— */
-  footer {
-    border-top: 1px solid rgba(126,201,154,0.1);
-    padding: 2.5rem 4rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-
-  footer .foot-left {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    color: var(--sage);
-  }
-
-  footer .foot-right {
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--sage);
-    text-align: right;
-  }
-
-  /* ——— WARNING BOX ——— */
-  .requirement-alert {
-    background: rgba(200,168,75,0.06);
-    border: 1px solid rgba(200,168,75,0.25);
-    border-left: 3px solid var(--gold);
-    padding: 1.2rem 1.8rem;
-    border-radius: 2px;
-    margin-top: 2rem;
-    font-size: 0.88rem;
-    color: var(--fog);
-  }
-
-  .requirement-alert strong { color: var(--amber); }
-
-  /* ——— SCROLL ANIMATION ——— */
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* ——— HORIZONTAL RULE ——— */
-  hr {
-    border: none;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(126,201,154,0.2), transparent);
-    margin: 0;
-  }
-
-  /* ——— MOBILE ——— */
-  @media (max-width: 900px) {
-    nav, section, .seasons-band, .team-band, .budget-band, .legacy-band, .cta-band, footer {
-      padding-left: 2rem;
-      padding-right: 2rem;
-    }
-
-    .hero-content { padding: 3rem 2rem; }
-    .hero-bottom { padding: 1.5rem 2rem; }
-    .concept-grid { grid-template-columns: 1fr; gap: 2rem; }
-    .seasons-grid { grid-template-columns: 1fr 1fr; }
-    .year-block { grid-template-columns: 1fr; }
-    .year-label-col { border-right: none; border-bottom: 1px solid rgba(126,201,154,0.12); padding: 2rem 2rem 1.5rem; }
-    .year-num { font-size: 2rem; }
-    .year-content { padding: 2rem; }
-    .team-grid { grid-template-columns: 1fr; }
-    .change-grid { grid-template-columns: 1fr; }
-    .budget-grid { grid-template-columns: 1fr 1fr; }
-    .partners-grid { grid-template-columns: 1fr; }
-    .legacy-grid { grid-template-columns: 1fr; }
-    .activity-list { grid-template-columns: 1fr; }
-    .hero-meta { gap: 2rem; }
-    .divider { margin: 0 2rem; width: calc(100% - 4rem); }
-  }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body{
+  background:#080d1a;
+  color:#e8edf8;
+  font-family:'Inter',sans-serif;
+  font-weight:300;
+  line-height:1.6;
+  min-height:100vh;
+}
+
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aurora-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.5;animation:drift 18s ease-in-out infinite}
+.orb-1{width:600px;height:600px;background:#1e3a8a;top:-200px;left:-100px;animation-duration:20s}
+.orb-2{width:500px;height:500px;background:#4c1d95;top:0;right:-150px;animation-duration:16s;animation-delay:-5s}
+.orb-3{width:700px;height:700px;background:#1e40af;bottom:-200px;left:20%;animation-duration:22s;animation-delay:-8s}
+.orb-4{width:400px;height:400px;background:#5b21b6;bottom:-100px;right:10%;animation-duration:14s;animation-delay:-3s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.05)}66%{transform:translate(-20px,25px) scale(0.97)}}
+.aurora::after{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E")}
+
+.page{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 2.5rem 4rem}
+
+/* HEADER */
+.header{display:flex;align-items:center;justify-content:space-between;padding:2rem 0 2.5rem;border-bottom:1px solid rgba(255,255,255,0.08);gap:2rem}
+.header-left{display:flex;align-items:center;gap:1.5rem}
+.logo{height:52px;width:auto;filter:brightness(0) invert(1);opacity:0.9}
+.header-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:#f0f4ff;line-height:1.2}
+.header-title span{display:block;font-size:0.78rem;font-family:'Inter',sans-serif;font-weight:400;color:#60a5fa;letter-spacing:0.04em;margin-top:0.15rem}
+.header-right{display:flex;flex-direction:column;align-items:flex-end;gap:0.4rem}
+.fund-badge{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.06em;color:#fbbf24;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);padding:0.35rem 0.9rem;border-radius:4px}
+.deadline-badge{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.06em;color:#f87171;background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.18);padding:0.35rem 0.9rem;border-radius:4px}
+
+/* HERO */
+.hero{padding:3rem 0 2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;border-bottom:1px solid rgba(255,255,255,0.06)}
+.hero-kicker{font-family:'JetBrains Mono',monospace;font-size:0.7rem;letter-spacing:0.18em;color:#60a5fa;text-transform:uppercase;margin-bottom:1rem}
+.hero-headline{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;line-height:1.08;color:#f0f4ff;margin-bottom:1.2rem}
+.hero-headline em{font-style:italic;color:#fbbf24}
+.hero-desc{font-size:1rem;color:#94a3b8;line-height:1.75;max-width:460px}
+.meta-row{display:flex;justify-content:space-between;align-items:center;padding:0.9rem 1.2rem;border-bottom:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.02)}
+.meta-row:first-child{border-radius:10px 10px 0 0}
+.meta-row:last-child{border-radius:0 0 10px 10px;border-bottom:none}
+.meta-wrap{border:1px solid rgba(255,255,255,0.07);border-radius:10px;overflow:hidden}
+.meta-key{font-size:0.75rem;color:#64748b;font-weight:400;letter-spacing:0.02em}
+.meta-val{font-size:0.9rem;font-weight:500;color:#e2e8f0;text-align:right}
+
+/* SECTIONS */
+.section{padding:2.5rem 0 0}
+.section-head{display:flex;align-items:center;gap:0.8rem;margin-bottom:1.5rem}
+.section-num{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:#3b82f6;letter-spacing:0.1em;width:28px;flex-shrink:0}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:#f0f4ff}
+.section-title em{font-style:italic;color:#fbbf24}
+.section-rule{flex:1;height:1px;background:linear-gradient(90deg,rgba(59,130,246,0.3),transparent)}
+
+/* CONCEPT */
+.concept-grid{display:grid;grid-template-columns:280px 1fr;gap:2.5rem;align-items:start}
+.concept-quote{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic;font-weight:300;color:#c7d2fe;line-height:1.65;border-left:2px solid #3b82f6;padding-left:1.2rem}
+.points{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0.6rem 2rem}
+.points li{display:flex;gap:0.7rem;font-size:0.88rem;color:#94a3b8;line-height:1.55;align-items:flex-start}
+.points li::before{content:'';width:5px;height:5px;border-radius:50%;background:#3b82f6;flex-shrink:0;margin-top:0.45em}
+
+/* SEASONS */
+.seasons-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid rgba(255,255,255,0.07);border-radius:12px;overflow:hidden}
+.season-card{padding:1.4rem 1.2rem;border-right:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);transition:background 0.25s}
+.season-card:last-child{border-right:none}
+.season-card:hover{background:rgba(255,255,255,0.04)}
+.season-bar{height:2px;border-radius:1px;margin-bottom:1rem}
+.s1 .season-bar{background:#93c5fd}.s2 .season-bar{background:#fbbf24}.s3 .season-bar{background:#f87171}.s4 .season-bar{background:#6ee7b7}
+.season-label{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:#64748b;margin-bottom:0.3rem}
+.season-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#e2e8f0;margin-bottom:0.5rem;line-height:1.2}
+.season-desc{font-size:0.78rem;color:#64748b;line-height:1.55}
+
+/* CHANGE */
+.change-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.change-card{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:1.3rem;transition:border-color 0.25s}
+.change-card:hover{border-color:rgba(96,165,250,0.2)}
+.change-icon{font-size:1.3rem;margin-bottom:0.7rem;display:block}
+.change-label{font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.35rem}
+.ch-1 .change-label{color:#93c5fd}.ch-2 .change-label{color:#fbbf24}.ch-3 .change-label{color:#c4b5fd}.ch-4 .change-label{color:#6ee7b7}
+.change-title{font-size:0.88rem;font-weight:500;color:#e2e8f0;margin-bottom:0.4rem;line-height:1.3}
+.change-desc{font-size:0.76rem;color:#64748b;line-height:1.55}
+
+/* YEARS */
+.years-list{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,0.07);border-radius:12px;overflow:hidden}
+.year-row{display:grid;grid-template-columns:120px 1fr 140px;border-bottom:1px solid rgba(255,255,255,0.05);background:rgba(255,255,255,0.02);transition:background 0.25s}
+.year-row:last-child{border-bottom:none}
+.year-row:hover{background:rgba(255,255,255,0.04)}
+.year-id{padding:1.5rem;border-right:1px solid rgba(255,255,255,0.05);display:flex;flex-direction:column;justify-content:center}
+.year-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:rgba(59,130,246,0.25);line-height:1;margin-bottom:0.2rem}
+.year-range{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:#3b82f6;letter-spacing:0.08em}
+.year-body{padding:1.5rem 1.8rem}
+.year-tag{font-family:'JetBrains Mono',monospace;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:#fbbf24;margin-bottom:0.35rem;opacity:0.8}
+.year-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:#f0f4ff;margin-bottom:0.5rem}
+.year-desc{font-size:0.84rem;color:#94a3b8;line-height:1.6}
+.year-chips{padding:1.5rem;display:flex;flex-direction:column;gap:0.35rem;justify-content:center;border-left:1px solid rgba(255,255,255,0.05)}
+.ychip{font-size:0.64rem;font-weight:400;padding:0.22rem 0.65rem;border-radius:20px;text-align:center;white-space:nowrap}
+.yc-c{background:rgba(147,197,253,0.08);color:#93c5fd;border:1px solid rgba(147,197,253,0.18)}
+.yc-b{background:rgba(251,191,36,0.08);color:#fbbf24;border:1px solid rgba(251,191,36,0.18)}
+.yc-o{background:rgba(196,181,253,0.08);color:#c4b5fd;border:1px solid rgba(196,181,253,0.18)}
+.yc-e{background:rgba(110,231,183,0.08);color:#6ee7b7;border:1px solid rgba(110,231,183,0.18)}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+
+/* TEAM */
+.team-list{display:flex;flex-direction:column;border:1px solid rgba(255,255,255,0.07);border-radius:10px;overflow:hidden}
+.team-row{display:flex;align-items:center;gap:1rem;padding:0.85rem 1.2rem;border-bottom:1px solid rgba(255,255,255,0.04);transition:background 0.2s}
+.team-row:last-child{border-bottom:none}
+.team-row:hover{background:rgba(255,255,255,0.03)}
+.team-role{font-size:0.7rem;color:#475569;min-width:110px;flex-shrink:0;line-height:1.4}
+.team-name{font-size:0.84rem;font-weight:500;color:#e2e8f0;flex:1}
+.team-name.tbc{color:#fbbf24}
+.team-badge{font-size:0.6rem;padding:0.15rem 0.5rem;border-radius:4px;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.18);color:#fbbf24;white-space:nowrap;flex-shrink:0}
+
+/* POLICY + EVAL */
+.card-box{background:rgba(255,255,255,0.025);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:1.6rem}
+.right-col{display:flex;flex-direction:column;gap:1.5rem}
+.sub-head{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:#f0f4ff;margin-bottom:0.9rem}
+.sub-head em{font-style:italic;color:#fbbf24}
+.policy-list{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem}
+.pol{font-size:0.75rem;padding:0.3rem 0.8rem;border-radius:4px;font-weight:400}
+.pol.primary{background:rgba(37,99,235,0.12);border:1px solid rgba(59,130,246,0.25);color:#93c5fd}
+.pol.secondary{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:#64748b}
+.note{font-size:0.82rem;color:#64748b;line-height:1.65}
+.eval-rows{display:flex;flex-direction:column;gap:0.6rem}
+.eval-item{display:flex;gap:0.9rem;align-items:flex-start;padding:0.75rem 1rem;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:8px;font-size:0.82rem;color:#94a3b8;line-height:1.5;transition:border-color 0.2s}
+.eval-item:hover{border-color:rgba(110,231,183,0.2)}
+.eval-dot{width:6px;height:6px;border-radius:50%;background:#6ee7b7;flex-shrink:0;margin-top:0.45em}
+
+/* FOOTER */
+.footer{margin-top:3rem;padding:1.5rem 0;border-top:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.footer-partners{display:flex;flex-wrap:wrap;gap:0.5rem}
+.fp{font-size:0.68rem;color:#94a3b8;padding:0.2rem 0.6rem;border:1px solid rgba(255,255,255,0.12);border-radius:4px;transition:color 0.2s}
+.fp:hover{color:#e2e8f0}
+.footer-right{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:#64748b;text-align:right;line-height:1.7}
 </style>
 </head>
 <body>
 
-<!-- ——— HERO ——— -->
-<div class="hero">
-  <div class="hero-bg">
-    <div class="ring"></div>
-    <div class="ring"></div>
-    <div class="ring"></div>
-    <div class="ring"></div>
-  </div>
-
-  <nav>
-    <div class="nav-logo">EKO Climate Futures</div>
-    <div class="nav-badge">Partner Proposal · 2026–2029</div>
-  </nav>
-
-  <div class="hero-content">
-    <div class="hero-eyebrow">Seasons of Change</div>
-    <h1 class="hero-title">EKO<br><em>Climate</em><br>Futures</h1>
-    <div class="hero-sub">A 3-Year Civic Climate Programme<br>& Recurring Digital Arts Festival</div>
-    <p class="hero-desc">
-      An immersive, participatory programme using movement, sound and digital technology to connect Tallaght communities with climate realities — and transform that connection into lasting action.
-    </p>
-    <div class="hero-meta">
-      <div class="meta-item">
-        <span class="meta-label">Lead Organisation</span>
-        <span class="meta-value">The Civic Theatre</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Programme Duration</span>
-        <span class="meta-value">2026 – 2029</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Funding Applied For</span>
-        <span class="meta-value">€650,000</span>
-      </div>
-      <div class="meta-item">
-        <span class="meta-label">Grant</span>
-        <span class="meta-value">Creative Climate Action Fund III</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="hero-bottom">
-    <div class="partner-tag">The Civic Theatre · Lead</div>
-    <div class="partner-tag">EKO Project · Creative Technology</div>
-    <div class="partner-tag">South Dublin County Council</div>
-    <div class="partner-tag">Technological University Dublin</div>
-    <div class="partner-tag">Climate Expert · TBD</div>
-    <div class="partner-tag">Independent Evaluator · TBD</div>
-  </div>
+<div class="aurora">
+  <div class="aurora-orb orb-1"></div>
+  <div class="aurora-orb orb-2"></div>
+  <div class="aurora-orb orb-3"></div>
+  <div class="aurora-orb orb-4"></div>
 </div>
 
-<!-- ——— THE CONCEPT ——— -->
-<section class="reveal">
-  <div class="section-label">The Concept</div>
-  <h2>Movement as <em>Climate Witness</em></h2>
+<div class="page">
 
-  <div class="concept-grid">
-    <div>
-      <div class="concept-statement">
-        "EKO doesn't explain climate change. It makes you feel it — in your body, through your movement, in real time."
+  <header class="header">
+    <div class="header-left">
+      <img class="logo" src="EKO_Logo.svg" alt="EKO Logo">
+      <div class="header-title">
+        EKO Climate Futures
+        <span>Seasons of Change &middot; Partner Proposal 2026&ndash;2029</span>
       </div>
-      <p>EKO is a real-time interactive system in which audience and performer movement drives living digital ecosystems. Bodies become data. Data becomes ecology. When the community moves through EKO, they are participating in a climate narrative — not observing one.</p>
-      <p>This is not awareness-raising. This is embodied transformation — people leaving with altered perceptions, specific commitments and connections to networks that outlast the installation.</p>
     </div>
-    <div>
-      <ul class="concept-points">
-        <li>Real-time body, hand and facial tracking (MediaPipe) drives evolving seasonal ecosystems across large-scale projection</li>
-        <li>Sound synthesis responds to movement — ecological disruption made audible</li>
-        <li>The installation "remembers" cumulative community interaction, evolving over months</li>
-        <li>Live performance scales the experience into full theatrical narrative: four seasonal zones, one dancer, the audience as co-orchestrators</li>
-        <li>Community climate data from SDCC and TUD feeds directly into the visual system</li>
-        <li>A permanent EKO Digital Climate Lab embedded in the Civic creates year-round access, training and incubation</li>
-        <li>Year 3 launches a recurring national EKO Climate Futures Festival with open call, outdoor installations and policy dialogue</li>
+    <div class="header-right">
+      <span class="fund-badge">Creative Climate Action Fund III &middot; &euro;400k &ndash; &euro;750k</span>
+      <span class="deadline-badge">Application Deadline: 15 April 2026 &middot; 3pm</span>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-kicker">Lead Organisation: The Civic Theatre, Tallaght</div>
+      <h1 class="hero-headline">
+        A 3-year civic climate<br>programme establishing<br>a <em>recurring digital</em><br>climate arts festival
+      </h1>
+      <p class="hero-desc">
+        EKO uses real-time motion capture, sound synthesis and large-scale projection to connect Tallaght communities with climate realities &mdash; transforming that connection into documented, tracked, lasting action.
+      </p>
+    </div>
+    <div class="hero-right">
+      <div class="meta-wrap">
+        <div class="meta-row"><span class="meta-key">Lead Organisation</span><span class="meta-val">The Civic Theatre, Tallaght</span></div>
+        <div class="meta-row"><span class="meta-key">Creative Technology</span><span class="meta-val">EKO Project &middot; Se&aacute;n Burns</span></div>
+        <div class="meta-row"><span class="meta-key">Statutory Partner</span><span class="meta-val">South Dublin County Council</span></div>
+        <div class="meta-row"><span class="meta-key">Research Partner</span><span class="meta-val">Technological University Dublin</span></div>
+        <div class="meta-row"><span class="meta-key">Programme Duration</span><span class="meta-val">3 years &middot; 2026 &ndash; 2029</span></div>
+        <div class="meta-row"><span class="meta-key">Grant Fund</span><span class="meta-val">Creative Climate Action Fund III</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">The <em>Concept</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="concept-grid">
+      <div class="concept-quote">&ldquo;EKO doesn&rsquo;t explain climate change. It makes you feel it &mdash; in your body, through your movement, in real time.&rdquo;</div>
+      <ul class="points">
+        <li>Real-time body, hand &amp; facial tracking (MediaPipe) drives evolving seasonal ecosystems across large-scale projection</li>
+        <li>Sound synthesis responds live to movement &mdash; ecological disruption and regeneration made audible in the room</li>
+        <li>The installation accumulates community memory, evolving over months of public engagement</li>
+        <li>Live performance in Year 2 divides the stage into four seasonal zones with real-time audience co-creation</li>
+        <li>SDCC Tallaght 2050 data and TUD climate research feeds directly into EKO&rsquo;s visual and sonic parameters</li>
+        <li>EKO Digital Climate Lab opens Year 1 &mdash; motion capture, projection &amp; sound tools for Tallaght residents</li>
+        <li>Year 3 launches the EKO Climate Futures Festival: national open call, outdoor installations, policy dialogue</li>
+        <li>Every session ends with a documented, individually tracked participant commitment to a specific climate action</li>
       </ul>
     </div>
   </div>
-</section>
 
-<hr>
-
-<!-- ——— SEASONS ——— -->
-<div class="seasons-band section-full reveal">
-  <div style="max-width:1200px; margin:0 auto; padding:5rem 4rem;">
-    <div class="section-label">The Framework</div>
-    <h2>Four Seasons · Four Climate States</h2>
-    <p style="max-width:700px; color:var(--fog);">The seasonal structure is both artistic and scientific. Each season maps to a climate condition — experienced through performance, installation and community engagement, then translated into specific participant actions.</p>
-  </div>
-  <div class="seasons-grid">
-    <div class="season-card stability reveal">
-      <span class="season-icon">❄</span>
-      <div class="season-name">Winter · Stability</div>
-      <div class="season-title">The World We Had</div>
-      <div class="season-desc">Ecological balance. Pre-disruption baselines. Community memory of seasons past. Participants map local biodiversity from memory and lived experience.</div>
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Four Seasons &middot; <em>Four Climate States</em></h2>
+      <div class="section-rule"></div>
     </div>
-    <div class="season-card disruption reveal">
-      <span class="season-icon">🌪</span>
-      <div class="season-name">Spring · Disruption</div>
-      <div class="season-title">The Shift Underway</div>
-      <div class="season-desc">Urban flooding, heat stress, biodiversity loss. Real climate data from Tallaght 2050 scenarios rendered in real time. Participants engage with local impact projections.</div>
-    </div>
-    <div class="season-card collapse reveal">
-      <span class="season-icon">🔥</span>
-      <div class="season-name">Summer · Collapse</div>
-      <div class="season-title">The Cost of Inaction</div>
-      <div class="season-desc">Species decline. System failure. The emotional weight of unmitigated change. Participants leave with a commitment to one specific behavioural change.</div>
-    </div>
-    <div class="season-card regeneration reveal">
-      <span class="season-icon">🌿</span>
-      <div class="season-name">Autumn · Regeneration</div>
-      <div class="season-title">What We Build Now</div>
-      <div class="season-desc">Futures built through collective action. Community data drives a regenerating ecosystem. Participants connect to local climate action networks and SDCC initiatives.</div>
+    <div class="seasons-grid">
+      <div class="season-card s1">
+        <div class="season-bar"></div>
+        <div class="season-label">Winter</div>
+        <div class="season-name">Stability</div>
+        <div class="season-desc">Ecological balance. Pre-disruption baselines. Community memory of seasons past. Participants map local biodiversity from lived experience.</div>
+      </div>
+      <div class="season-card s2">
+        <div class="season-bar"></div>
+        <div class="season-label">Spring</div>
+        <div class="season-name">Disruption</div>
+        <div class="season-desc">Urban flooding, heat stress, biodiversity loss. Real SDCC Tallaght 2050 scenarios rendered live. Participants engage with local climate projections.</div>
+      </div>
+      <div class="season-card s3">
+        <div class="season-bar"></div>
+        <div class="season-label">Summer</div>
+        <div class="season-name">Collapse</div>
+        <div class="season-desc">Species decline. System failure. The emotional weight of unmitigated change. Participants leave each session with a documented behavioural commitment.</div>
+      </div>
+      <div class="season-card s4">
+        <div class="season-bar"></div>
+        <div class="season-label">Autumn</div>
+        <div class="season-name">Regeneration</div>
+        <div class="season-desc">Futures built through collective action. Community data drives a regenerating ecosystem. Participants connect to local SDCC climate action networks.</div>
+      </div>
     </div>
   </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Four <em>Change Outcomes</em> Required by the Fund</h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="change-grid">
+      <div class="change-card ch-1">
+        <span class="change-icon">&#9676;</span>
+        <div class="change-label">Conceptual Shift</div>
+        <div class="change-title">New ways of understanding climate</div>
+        <div class="change-desc">Pre/post surveys measure shifts in how participants relate to local climate impacts. Target: 70%+ measurable shift across all participants.</div>
+      </div>
+      <div class="change-card ch-2">
+        <span class="change-icon">&#9677;</span>
+        <div class="change-label">Behavioural Shift</div>
+        <div class="change-title">Specific actions tracked over time</div>
+        <div class="change-desc">Every session ends with a tracked participant commitment. Followed up at 3 and 6 months. Civic Theatre adopts sustainable production standards by Year 2.</div>
+      </div>
+      <div class="change-card ch-3">
+        <span class="change-icon">&#9672;</span>
+        <div class="change-label">Organisational Change</div>
+        <div class="change-title">New policies in partner organisations</div>
+        <div class="change-desc">SDCC formally integrates community findings into its Climate Action Plan. The Civic embeds digital climate programming permanently into its annual schedule.</div>
+      </div>
+      <div class="change-card ch-4">
+        <span class="change-icon">&#9671;</span>
+        <div class="change-label">Enduring Connectivity</div>
+        <div class="change-title">Networks that outlast the fund</div>
+        <div class="change-desc">EKO Digital Climate Lab continues post-2029. EKO Climate Futures Festival established as a recurring annual national event with independent funding.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Three Years &middot; <em>Escalating Impact</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="years-list">
+      <div class="year-row">
+        <div class="year-id"><div class="year-num">01</div><div class="year-range">2026&ndash;2027</div></div>
+        <div class="year-body">
+          <div class="year-tag">Installation &amp; Community Grounding</div>
+          <div class="year-title">Roots &mdash; The Climate Memory Engine</div>
+          <div class="year-desc">Large-scale interactive LED installation launches at the Civic. Audience movement drives evolving ecosystems in real time. The EKO Digital Climate Lab opens, providing year-round access to motion capture, digital production and immersive technology training for Tallaght residents. Monthly SDCC Tallaght 2050 workshops. Biodiversity mapping sessions with the ecologist partner. Youth digital cohort (12 young adults, 10 weeks). 400+ participants commit to tracked climate actions.</div>
+        </div>
+        <div class="year-chips"><span class="ychip yc-c">Conceptual</span><span class="ychip yc-b">Behavioural</span></div>
+      </div>
+      <div class="year-row">
+        <div class="year-id"><div class="year-num">02</div><div class="year-range">2027&ndash;2028</div></div>
+        <div class="year-body">
+          <div class="year-tag">Live Performance &amp; National Reach</div>
+          <div class="year-title">The Stage &mdash; Live Climate Performance</div>
+          <div class="year-desc">EKO scales to full live performance &mdash; four seasonal stage zones, one performer, audience co-creation. Expanded community programme: climate action labs, monthly biodiversity walks, artist residencies in the Digital Climate Lab. SDCC formally adopts one community-generated climate adaptation measure into its Climate Action Plan. National artist engagement begins. 600+ participants. 30 emerging artists trained in climate-responsive digital practice.</div>
+        </div>
+        <div class="year-chips"><span class="ychip yc-c">Conceptual</span><span class="ychip yc-b">Behavioural</span><span class="ychip yc-o">Organisational</span></div>
+      </div>
+      <div class="year-row">
+        <div class="year-id"><div class="year-num">03</div><div class="year-range">2028&ndash;2029</div></div>
+        <div class="year-body">
+          <div class="year-tag">Festival Platform Launch</div>
+          <div class="year-title">The Harvest &mdash; EKO Climate Futures Festival</div>
+          <div class="year-desc">Inaugural EKO Climate Futures Festival hosted by the Civic Theatre. National open call across digital art, music and movement. International invited artist commission. Outdoor installations across Tallaght public spaces. Scientist and policymaker assemblies. Youth Digital Lab showcase. Community climate action fair with SDCC and NGO partners. Festival model designed from Year 1 to self-sustain beyond the funding period.</div>
+        </div>
+        <div class="year-chips"><span class="ychip yc-c">Conceptual</span><span class="ychip yc-b">Behavioural</span><span class="ychip yc-o">Organisational</span><span class="ychip yc-e">Enduring</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Team, Policy Alignment <em>&amp; Evaluation</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="two-col">
+
+      <div class="team-list">
+        <div class="team-row"><div class="team-role">Lead Organisation</div><div class="team-name">The Civic Theatre</div></div>
+        <div class="team-row"><div class="team-role">Creative Technology</div><div class="team-name">Se&aacute;n Burns &middot; EKO Project</div></div>
+        <div class="team-row"><div class="team-role">Composer &middot; Sound</div><div class="team-name">Jack Foster</div></div>
+        <div class="team-row"><div class="team-role">Movement Artist</div><div class="team-name">Mateusz Szczerek</div></div>
+        <div class="team-row"><div class="team-role">Statutory Partner</div><div class="team-name">South Dublin County Council</div></div>
+        <div class="team-row"><div class="team-role">Research Partner</div><div class="team-name">Technological University Dublin</div></div>
+        <div class="team-row"><div class="team-role">NGO Partner</div><div class="team-name">BirdWatch Ireland / An Taisce</div></div>
+        <div class="team-row"><div class="team-role">Evaluation Support</div><div class="team-name">EPA / UCC MaREI (approached)</div></div>
+        <div class="team-row"><div class="team-role">Climate Expert</div><div class="team-name tbc">Ecologist &middot; Confirming</div><span class="team-badge">Required</span></div>
+        <div class="team-row"><div class="team-role">Ind. Evaluator</div><div class="team-name tbc">Social Impact Specialist &middot; Confirming</div><span class="team-badge">Required</span></div>
+        <div class="team-row"><div class="team-role">PM + Comms</div><div class="team-name tbc">Programme Manager &middot; Confirming</div><span class="team-badge">Required</span></div>
+      </div>
+
+      <div class="right-col">
+        <div class="card-box">
+          <div class="sub-head">Climate Policy <em>Alignment</em></div>
+          <div class="policy-list">
+            <span class="pol primary">Climate Adaptation</span>
+            <span class="pol primary">Biodiversity &amp; Nature Restoration</span>
+            <span class="pol primary">Just Transition &amp; Inclusion</span>
+            <span class="pol secondary">Climate Mitigation</span>
+            <span class="pol secondary">Community Engagement</span>
+            <span class="pol secondary">Digital Access</span>
+          </div>
+          <p class="note">Aligned with DCEE&rsquo;s 2025 Climate Action Plan, National Dialogue on Climate Action and the Just Transition Commission. SDCC Tallaght 2050 data and TUD climate research are embedded at the core of EKO &mdash; not added as surrounding context.</p>
+        </div>
+        <div class="card-box">
+          <div class="sub-head">Impact <em>Measurement</em></div>
+          <div class="eval-rows">
+            <div class="eval-item"><div class="eval-dot"></div>Independent evaluator from Year 1 &mdash; UCC MaREI approached (evaluated CCAF I &amp; II, known to assessors)</div>
+            <div class="eval-item"><div class="eval-dot"></div>Pre/post conceptual shift surveys across all participants &mdash; target 70%+ measurable shift</div>
+            <div class="eval-item"><div class="eval-dot"></div>Behaviour tracking at 3 months and 6 months post-engagement per participant</div>
+            <div class="eval-item"><div class="eval-dot"></div>Organisational change documentation &mdash; SDCC policy integration, Civic sustainable production policy</div>
+            <div class="eval-item"><div class="eval-dot"></div>Final public impact report aligned with Creative Ireland evaluation framework</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-partners">
+      <span class="fp">The Civic Theatre &middot; Lead</span>
+      <span class="fp">EKO Project</span>
+      <span class="fp">South Dublin County Council</span>
+      <span class="fp">TU Dublin</span>
+      <span class="fp">BirdWatch Ireland / An Taisce</span>
+      <span class="fp">EPA / UCC MaREI</span>
+      <span class="fp">Climate Expert &middot; TBC</span>
+      <span class="fp">Evaluator &middot; TBC</span>
+      <span class="fp">PM + Comms &middot; TBC</span>
+    </div>
+    <div class="footer-right">EKO Climate Futures &middot; Seasons of Change 2026&ndash;2029<br>Creative Climate Action Fund III &middot; Creative Ireland Programme</div>
+  </footer>
+
 </div>
-
-<!-- ——— THE THREE YEARS ——— -->
-<section class="reveal">
-  <div class="section-label">The Programme</div>
-  <h2>Three Years of <em>Escalating Impact</em></h2>
-  <p style="max-width:680px; color:var(--fog); margin-bottom:3rem;">Each year builds on the last — from installation and grounding, through performance and skill-building, to festival and national platform. The majority of activities in all three years are behaviour change, not awareness only.</p>
-
-  <div class="years-container">
-
-    <!-- YEAR 1 -->
-    <div class="year-block reveal">
-      <div class="year-label-col">
-        <div class="year-num">01</div>
-        <div class="year-range">2026 – 2027</div>
-        <div class="year-theme">Installation &amp; Community Grounding</div>
-      </div>
-      <div class="year-content">
-        <div class="year-tagline">The Climate Memory Engine · Lab Establishment</div>
-        <h3 class="year-title">Roots</h3>
-        <p class="year-body">A large-scale interactive LED installation launches at the Civic. Using MediaPipe body, hand and facial tracking with TouchDesigner, audience movement drives evolving seasonal ecosystems. The system accumulates memory across months of community interaction. The EKO Digital Climate Lab opens — providing year-round access to motion capture tools, projection systems, and digital production training for Tallaght residents and emerging artists.</p>
-        <div class="activity-list">
-          <div class="activity-item"><div class="dot"></div><span>Installation runs for 12 weeks at the Civic</span></div>
-          <div class="activity-item"><div class="dot"></div><span>Monthly Tallaght 2050 community climate workshops (SDCC)</span></div>
-          <div class="activity-item"><div class="dot"></div><span>Biodiversity mapping sessions with local ecologist</span></div>
-          <div class="activity-item"><div class="dot"></div><span>Youth digital lab cohort (12 young adults, 10 weeks)</span></div>
-          <div class="activity-item"><div class="dot"></div><span>Community insights fed into evolving visual system</span></div>
-          <div class="activity-item"><div class="dot"></div><span>Pilot festival-format event (2-day public programme)</span></div>
-        </div>
-        <div>
-          <span class="change-tag tag-conceptual">Conceptual Shift</span>
-          <span class="change-tag tag-behavioural">Behaviour Change</span>
-        </div>
-        <p style="font-size:0.82rem; color:var(--fog); margin-top:0.8rem;"><strong>Behaviour change target:</strong> 400+ participants commit to a documented local climate action (tree planting, flood preparation, biodiversity pledges) tracked at 3 and 6 months by independent evaluator.</p>
-      </div>
-    </div>
-
-    <!-- YEAR 2 -->
-    <div class="year-block reveal">
-      <div class="year-label-col">
-        <div class="year-num">02</div>
-        <div class="year-range">2027 – 2028</div>
-        <div class="year-theme">Performance &amp; National Reach</div>
-      </div>
-      <div class="year-content">
-        <div class="year-tagline">Live Climate Performance · Expanded Engagement</div>
-        <h3 class="year-title">The Stage</h3>
-        <p class="year-body">EKO scales to full live performance. The stage is divided into four seasonal zones; performer Mateusz Szczerek navigates Stability → Disruption → Collapse → Regeneration. Audience participation moments allow real-time collective intervention. Expanded community programme deepens skills and creates durable networks. National artist labs open.</p>
-        <div class="activity-list">
-          <div class="activity-item"><div class="dot"></div><span>Full EKO live performance run (4 nights minimum)</span></div>
-          <div class="activity-item"><div class="dot"></div><span>Biodiversity walks with ecologist partner (monthly)</span></div>
-          <div class="activity-item"><div class="dot"></div><span>Climate action labs: participants co-design local solutions</span></div>
-          <div class="activity-item"><div class="dot"></div><span>Artist residencies in the Digital Climate Lab</span></div>
-          <div class="activity-item"><div class="dot"></div><span>National artist engagement / open call preparation</span></div>
-          <div class="activity-item"><div class="dot"></div><span>SDCC integrates community findings into climate action plan</span></div>
-        </div>
-        <div>
-          <span class="change-tag tag-conceptual">Conceptual Shift</span>
-          <span class="change-tag tag-behavioural">Behaviour Change</span>
-          <span class="change-tag tag-organisational">Organisational Change</span>
-        </div>
-        <p style="font-size:0.82rem; color:var(--fog); margin-top:0.8rem;"><strong>Behaviour change target:</strong> SDCC formally adopts one community-generated climate adaptation measure. 600+ participants across performance and community programme. 30 emerging artists trained in climate-responsive digital practice.</p>
-      </div>
-    </div>
-
-    <!-- YEAR 3 -->
-    <div class="year-block reveal">
-      <div class="year-label-col">
-        <div class="year-num">03</div>
-        <div class="year-range">2028 – 2029</div>
-        <div class="year-theme">Festival Platform Launch</div>
-      </div>
-      <div class="year-content">
-        <div class="year-tagline">EKO Climate Futures Festival · National Model</div>
-        <h3 class="year-title">The Harvest</h3>
-        <p class="year-body">The programme culminates in the inaugural EKO Climate Futures Festival — a national platform hosted by the Civic Theatre, Tallaght, with outdoor installations across public space, an international invited artist, policy dialogues and a youth digital lab showcase. The festival is designed from year one to continue beyond the funding period.</p>
-        <div class="activity-list">
-          <div class="activity-item"><div class="dot"></div><span>National open call (digital art, music, movement, climate)</span></div>
-          <div class="activity-item"><div class="dot"></div><span>International invited artist commission</span></div>
-          <div class="activity-item"><div class="dot"></div><span>Outdoor installations in Tallaght public spaces</span></div>
-          <div class="activity-item"><div class="dot"></div><span>Scientist + policymaker talks &amp; assemblies</span></div>
-          <div class="activity-item"><div class="dot"></div><span>Youth digital lab showcase (Lab cohort alumni)</span></div>
-          <div class="activity-item"><div class="dot"></div><span>Community climate action fair with SDCC and NGO partners</span></div>
-        </div>
-        <div>
-          <span class="change-tag tag-conceptual">Conceptual Shift</span>
-          <span class="change-tag tag-behavioural">Behaviour Change</span>
-          <span class="change-tag tag-organisational">Organisational Change</span>
-          <span class="change-tag tag-enduring">Enduring Connectivity</span>
-        </div>
-        <p style="font-size:0.82rem; color:var(--fog); margin-top:0.8rem;"><strong>Legacy target:</strong> Festival model established as recurring (post-2029). Digital Climate Lab operating independently. Civic adopts permanent sustainable production policy. National network of climate-responsive digital artists active.</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<hr>
-
-<!-- ——— DEMONSTRATION OF CHANGE ——— -->
-<section class="reveal">
-  <div class="section-label">Grant Criterion: Demonstration of Change</div>
-  <h2>Four Change <em>Commitments</em></h2>
-  <p style="max-width:680px; color:var(--fog);">These are the four outcomes required by the Creative Climate Action Fund III. Each is evidenced through specific, measurable activities across the three-year programme.</p>
-  <div class="change-grid">
-    <div class="change-card reveal">
-      <div class="change-num">01</div>
-      <div class="change-title">Conceptual Shift</div>
-      <div class="change-body">Participants experience climate systems through their own body — not through statistics or lectures. Pre/post surveys (independent evaluator) measure shifts in how participants understand and relate to local climate impacts. Target: measurable shift in 70%+ of engaged participants.</div>
-    </div>
-    <div class="change-card reveal">
-      <div class="change-num">02</div>
-      <div class="change-title">Behavioural & Cultural Shift</div>
-      <div class="change-body">Every community engagement session ends with a participant commitment to a specific, trackable action — from joining a local biodiversity initiative to changing household energy use. Actions are tracked at 3 and 6 months. Sustainable production standards adopted for all Civic Theatre events by Year 2.</div>
-    </div>
-    <div class="change-card reveal">
-      <div class="change-num">03</div>
-      <div class="change-title">Organisational Change</div>
-      <div class="change-body">South Dublin County Council integrates community-generated climate insights into its formal Climate Action Plan. The Civic Theatre embeds digital climate programming into its annual schedule and adopts a permanent sustainable production policy. TU Dublin incorporates EKO findings into climate communication research.</div>
-    </div>
-    <div class="change-card reveal">
-      <div class="change-num">04</div>
-      <div class="change-title">Enduring Connectivity</div>
-      <div class="change-body">The EKO Digital Climate Lab operates year-round beyond the funding period. The EKO Climate Futures Festival continues as an annual national event. A network of climate-responsive digital artists, ecologists and community organisations formed through the programme continues to collaborate independently.</div>
-    </div>
-  </div>
-</section>
-
-<hr>
-
-<!-- ——— THE TEAM ——— -->
-<div class="team-band section-full reveal">
-  <div style="max-width:1200px; margin:0 auto; padding:5rem 4rem;">
-    <div class="section-label">Project Team</div>
-    <h2>The People Behind <em>EKO</em></h2>
-    <p style="max-width:680px; color:var(--fog);">The grant requires a specific team composition. All compulsory roles are filled. Positions marked with ◆ are roles being confirmed as part of partnership formation.</p>
-
-    <div class="requirement-alert">
-      <strong>Compulsory grant requirements:</strong> The Creative Climate Action Fund III mandates the following roles be present in all applications — their absence results in automatic disqualification from shortlisting: Artist/Creative Practitioner, Climate Expert (ecologist / environmental scientist / biodiversity expert), Project Manager, Administrator, Accountant, Independent Evaluator, and Communications/Public Engagement expertise. All are included below.
-    </div>
-
-    <div class="team-grid" style="margin-top:3rem;">
-      <div class="team-card">
-        <div class="team-role">Lead Organisation</div>
-        <div class="team-name">The Civic Theatre</div>
-        <div class="team-desc">Civic anchor for Tallaght. Lead applicant, host of the Digital Climate Lab, and community connector between artists, climate experts and local residents. Track record in large-scale participatory public programming.</div>
-      </div>
-      <div class="team-card">
-        <div class="team-role">Creative Technology · 3D Design</div>
-        <div class="team-name">Seán Burns</div>
-        <div class="team-desc">EKO Project, Athlone. Systems architect for EKO — MediaPipe, TouchDesigner, real-time motion capture integration, Digital Climate Lab infrastructure. Educator at TUS Athlone in immersive technologies and digital art.</div>
-      </div>
-      <div class="team-card">
-        <div class="team-role">Composer · Sound Artist</div>
-        <div class="team-name">Jack Foster</div>
-        <div class="team-desc">Composer and sound designer responsible for the adaptive sonic ecosystems within EKO. Sound synthesis responds to movement data in real time, making ecological disruption and regeneration audible.</div>
-      </div>
-      <div class="team-card">
-        <div class="team-role">Movement Artist · Performer</div>
-        <div class="team-name">Mateusz Szczerek</div>
-        <div class="team-desc">Movement artist and performer at the heart of the live EKO performance work. Navigator of the four seasonal zones in Year 2 performance; lead developer of participatory movement methodology across community workshops.</div>
-      </div>
-      <div class="team-card required">
-        <div class="team-role">Climate Expert (Compulsory)</div>
-        <div class="team-name">Ecologist / Biodiversity Expert</div>
-        <div class="team-desc">To be confirmed from partner network. Provides scientific grounding for all climate content — Tallaght 2050 scenarios, biodiversity data, ecological systems — feeding directly into EKO's visual and sonic parameters. Leads biodiversity walks and climate literacy sessions.</div>
-        <div class="required-note">Confirming partnership — compulsory role</div>
-      </div>
-      <div class="team-card">
-        <div class="team-role">Strategic Partner</div>
-        <div class="team-name">South Dublin County Council</div>
-        <div class="team-desc">Climate Action Office. Provides local climate data (Tallaght 2050 scenarios, flood mapping, biodiversity surveys) and ensures community engagement connects to formal policy pathways. Commits to integrating community insights into SDCC Climate Action Plan.</div>
-      </div>
-      <div class="team-card">
-        <div class="team-role">Research Partner</div>
-        <div class="team-name">Technological University Dublin</div>
-        <div class="team-desc">Provides climate science research support and engagement with academic climate communication community. Potential co-funder and research collaborator for EKO methodology documentation.</div>
-      </div>
-      <div class="team-card required">
-        <div class="team-role">Independent Evaluator (Compulsory)</div>
-        <div class="team-name">Social Impact Specialist</div>
-        <div class="team-desc">Independent evaluator responsible for measuring all four change outcomes across the programme. Pre/post surveys, longitudinal behaviour tracking (3 and 6 months), organisational change documentation, and final impact report. Aligned with Creative Ireland evaluation framework.</div>
-        <div class="required-note">Confirming — compulsory role</div>
-      </div>
-      <div class="team-card required">
-        <div class="team-role">Project Manager / Administrator (Compulsory)</div>
-        <div class="team-name">Programme Manager · TBC</div>
-        <div class="team-desc">Full-time programme manager responsible for operational delivery, partnership coordination, SLA compliance, budget management and reporting to Creative Ireland. Experienced in creative sector grant administration and public engagement programming.</div>
-        <div class="required-note">Confirming — compulsory role</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ——— GRANT ALIGNMENT ——— -->
-<section class="reveal">
-  <div class="section-label">Grant Alignment</div>
-  <h2>Scoring Against <em>Selection Criteria</em></h2>
-  <p style="max-width:680px; color:var(--fog);">The Creative Climate Action Fund III scores applications across 200 marks. Below is our self-assessment against each criterion.</p>
-
-  <table class="criteria-table">
-    <thead>
-      <tr>
-        <th>Criterion</th>
-        <th>Our Response</th>
-        <th>Max</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Creativity</td>
-        <td>EKO is a genuinely novel artistic approach — real-time motion capture as climate narrative. Brings together movement, electronic music composition, digital systems and live performance in a way that has not been done in Irish climate arts. Strong input from three distinct creative practitioners plus institutional creative leadership from the Civic.</td>
-        <td><span class="score-pill">/ 40</span></td>
-      </tr>
-      <tr>
-        <td>Climate Relevance</td>
-        <td>Directly addresses Climate Adaptation, Biodiversity & Nature Restoration, and Just Transition. Climate science is at the core — SDCC data and TUD research feed directly into EKO's systems. The seasonal framework maps explicitly to disrupted ecological cycles, urban heat, flooding and species decline.</td>
-        <td><span class="score-pill">/ 40</span></td>
-      </tr>
-      <tr>
-        <td>Community Engagement</td>
-        <td>Tallaght community is at the centre, not the audience. Residents co-create content; their data drives the installation; their commitments are tracked. Engages marginalised and digitally excluded communities through the Digital Climate Lab. Target 1,000+ participants across 3 years, with depth (workshops) and scale (festival).</td>
-        <td><span class="score-pill">/ 30</span></td>
-      </tr>
-      <tr>
-        <td>Demonstration of Change</td>
-        <td>All four change elements evidenced with specific targets: conceptual shift (70%+ participant surveys), behavioural shift (tracked commitments at 3 and 6 months), organisational change (SDCC policy integration, Civic sustainable production policy), enduring connectivity (recurring festival, permanent lab, lasting network).</td>
-        <td><span class="score-pill">/ 30</span></td>
-      </tr>
-      <tr>
-        <td>Project Team</td>
-        <td>All compulsory roles included: creative practitioners (Burns, Foster, Szczerek), climate expert (to confirm), project manager, administrator, accountant, independent evaluator, and communications lead. Multi-disciplinary and multi-sector. Governance via Civic Theatre as lead organisation with audited accounts.</td>
-        <td><span class="score-pill">/ 15</span></td>
-      </tr>
-      <tr>
-        <td>Track Record</td>
-        <td>The Civic Theatre has an established track record of large-scale participatory public programming in Tallaght. EKO has been developed and tested as a live system. EKO Project brings proven experience in immersive technology delivery and educational tool development. Demonstrated cross-sector collaboration.</td>
-        <td><span class="score-pill">/ 15</span></td>
-      </tr>
-      <tr>
-        <td>Evaluation Plan</td>
-        <td>Independent evaluator embedded from Year 1. Framework: pre/post conceptual shift surveys; longitudinal behaviour tracking (3 and 6 months post-engagement); organisational change documentation; participatory evaluation sessions. Final public impact report. Aligned with UCC MaREI's Creative Climate Action Fund II evaluation model.</td>
-        <td><span class="score-pill">/ 15</span></td>
-      </tr>
-      <tr>
-        <td>Feasibility & Value for Money</td>
-        <td>Budget of €650,000 over 3 years (within €400k–€750k range). Overhead capped at 15%. Equipment costs framed as operational hire, not capital expenditure. Realistic year-by-year spend projection. Co-funding sought from TU Dublin research budget and potential Enterprise Ireland engagement. Environmental impact of project itself mitigated via sustainable production standards.</td>
-        <td><span class="score-pill">/ 15</span></td>
-      </tr>
-    </tbody>
-  </table>
-</section>
-
-<hr>
-
-<!-- ——— BUDGET ——— -->
-<div class="budget-band section-full reveal">
-  <div style="max-width:1200px; margin:0 auto; padding:5rem 4rem;">
-    <div class="section-label">Budget (Indicative)</div>
-    <h2>€650,000 · <em>Three Years</em></h2>
-    <p style="max-width:680px; color:var(--fog);">Indicative budget spread across 2026–2029. All figures subject to team agreement prior to contract signing. Overhead capped at 15% of total. Equipment costs structured as operational hire.</p>
-
-    <div class="budget-grid">
-      <div class="budget-col">
-        <div class="budget-period">Year 1 · 2026–27</div>
-        <div class="budget-amount">€180k</div>
-        <div class="budget-note">Installation, Lab setup, community programme foundation</div>
-        <ul class="budget-items">
-          <li>Artist fees (3 practitioners) <span>€45k</span></li>
-          <li>Climate expert / ecologist <span>€20k</span></li>
-          <li>Project management <span>€30k</span></li>
-          <li>Equipment hire (operational) <span>€25k</span></li>
-          <li>Community programme <span>€35k</span></li>
-          <li>Evaluation (Year 1) <span>€15k</span></li>
-          <li>Comms + admin <span>€10k</span></li>
-        </ul>
-      </div>
-      <div class="budget-col">
-        <div class="budget-period">Year 2 · 2027–28</div>
-        <div class="budget-amount">€230k</div>
-        <div class="budget-note">Live performance, expanded engagement, artist residencies</div>
-        <ul class="budget-items">
-          <li>Artist fees + residencies <span>€70k</span></li>
-          <li>Performance production <span>€40k</span></li>
-          <li>Climate expert <span>€22k</span></li>
-          <li>Project management <span>€30k</span></li>
-          <li>Community labs + training <span>€40k</span></li>
-          <li>Evaluation (Year 2) <span>€18k</span></li>
-          <li>Comms + travel <span>€10k</span></li>
-        </ul>
-      </div>
-      <div class="budget-col">
-        <div class="budget-period">Year 3 · 2028–29</div>
-        <div class="budget-amount">€240k</div>
-        <div class="budget-note">Festival launch, national open call, international commission</div>
-        <ul class="budget-items">
-          <li>Festival production <span>€80k</span></li>
-          <li>Artist commissions (national) <span>€50k</span></li>
-          <li>International artist <span>€25k</span></li>
-          <li>Climate expert <span>€22k</span></li>
-          <li>Project management <span>€30k</span></li>
-          <li>Evaluation (final report) <span>£22k</span></li>
-          <li>Comms + admin <span>€11k</span></li>
-        </ul>
-      </div>
-      <div class="budget-col" style="background:rgba(45,94,58,0.1); border-top: 2px solid var(--mint);">
-        <div class="budget-period">Total</div>
-        <div class="budget-amount" style="color:var(--mint);">€650k</div>
-        <div class="budget-note">Applied for under Creative Climate Action Fund III (range: €400k–€750k)</div>
-        <ul class="budget-items" style="margin-top:1.5rem;">
-          <li>Overhead (max 15%) <span>€97.5k</span></li>
-          <li>Equipment (operational hire) <span>No capital expenditure</span></li>
-          <li>Co-funding sought <span>TUD + Enterprise Ire.</span></li>
-          <li>Artist fees per Arts Council guidelines <span>✓</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ——— PARTNERS ——— -->
-<section class="reveal">
-  <div class="section-label">Strategic Partners</div>
-  <h2>Who We're <em>Working With</em></h2>
-  <div class="partners-grid">
-    <div class="partner-card">
-      <div class="partner-type">Lead Organisation</div>
-      <div class="partner-name">The Civic Theatre</div>
-      <div class="partner-desc">Tallaght's flagship civic and cultural venue. Community anchor, Digital Climate Lab host, programme administrator and lead grantee. Legally required to produce audited accounts. Long track record in participatory arts and community engagement.</div>
-    </div>
-    <div class="partner-card">
-      <div class="partner-type">Creative Technology Partner</div>
-      <div class="partner-name">EKO Project</div>
-      <div class="partner-desc">Athlone-based creative technology company. System design and delivery for EKO — real-time motion capture, interactive installation, Digital Climate Lab infrastructure and Digital tools. Led by Seán Burns, educator and practitioner in immersive technologies.</div>
-    </div>
-    <div class="partner-card">
-      <div class="partner-type">Statutory Partner</div>
-      <div class="partner-name">South Dublin County Council</div>
-      <div class="partner-desc">Climate Action Office. Provides Tallaght 2050 scenario data, flood mapping and biodiversity surveys to feed EKO. Commits to integrating community-generated insights into SDCC Climate Action Plan — delivering organisational change.</div>
-    </div>
-    <div class="partner-card">
-      <div class="partner-type">Research Partner</div>
-      <div class="partner-name">Technological University Dublin</div>
-      <div class="partner-desc">Climate science and research support. Co-investigator potential for academic documentation of EKO methodology. Possible co-funding contribution. Engages student communities through programme activities.</div>
-    </div>
-    <div class="partner-card">
-      <div class="partner-type">Scientific Partner · To Confirm</div>
-      <div class="partner-name">Climate Expert / Ecologist</div>
-      <div class="partner-desc">A named ecologist or environmental scientist is a compulsory grant requirement. We are in discussion with biodiversity and climate adaptation specialists. This role provides scientific credibility and directly shapes EKO content.</div>
-    </div>
-    <div class="partner-card">
-      <div class="partner-type">Indicative Partners</div>
-      <div class="partner-name">Environmental NGOs</div>
-      <div class="partner-desc">Local and national environmental organisations supporting community outreach, biodiversity walks and the Year 3 climate action fair. Conversations underway with partners active in South Dublin.</div>
-    </div>
-  </div>
-</section>
-
-<hr>
-
-<!-- ——— LEGACY ——— -->
-<div class="legacy-band section-full reveal">
-  <div class="legacy-inner">
-    <div class="section-label">Post-2029 Legacy</div>
-    <h2>What Remains <em>After the Funding</em></h2>
-    <p style="max-width:700px; color:var(--fog);">This is not a three-year project that ends in 2029. It is a three-year foundation for infrastructure and networks that outlast the fund.</p>
-
-    <div class="legacy-grid">
-      <div class="legacy-item">
-        <div class="legacy-year">Permanent Infrastructure</div>
-        <div class="legacy-statement">The EKO Digital Climate Lab</div>
-        <div class="legacy-desc">A year-round creative technology resource embedded in the Civic Theatre. Open to Tallaght residents, emerging artists and community organisations. Providing ongoing access to motion capture, digital production and immersive technology tools — addressing digital exclusion as a just transition issue.</div>
-      </div>
-      <div class="legacy-item">
-        <div class="legacy-year">Recurring Cultural Event</div>
-        <div class="legacy-statement">EKO Climate Futures Festival</div>
-        <div class="legacy-desc">Annual national festival for climate-responsive digital arts, hosted in Tallaght. Open call, international artist, outdoor installations, policy dialogue. Self-sustaining through earned income, Arts Council programming support and SDCC co-funding beyond 2029.</div>
-      </div>
-      <div class="legacy-item">
-        <div class="legacy-year">Enduring Networks</div>
-        <div class="legacy-statement">A National Community of Practice</div>
-        <div class="legacy-desc">Artists, ecologists, community organisations and policymakers connected through three years of collaboration. A permanent model for how creative practice, climate science and civic engagement work together. The Civic established as a national leader in climate-responsive participatory digital arts.</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ——— CTA ——— -->
-<div class="cta-band reveal">
-  <div class="section-label" style="justify-content:center;">Next Steps</div>
-  <h2 class="cta-title">Join the EKO Partnership</h2>
-  <p class="cta-body">We are building the partnership now ahead of the grant application deadline. If you are interested in joining as a strategic, scientific or community partner — or if you are the climate expert or independent evaluator this project needs — get in touch.</p>
-
-  <div class="cta-contacts">
-    <div class="contact-item">
-      <span class="contact-label">Creative Technology Lead</span>
-      <span class="contact-name">EKO Project</span>
-      <span class="contact-email">ekoproject2026@gmail.com</span>
-    </div>
-    <div class="contact-item">
-      <span class="contact-label">Lead Organisation</span>
-      <span class="contact-name">The Civic Theatre</span>
-      <span class="contact-email">info@civictheatre.ie</span>
-    </div>
-  </div>
-
-  <div class="deadline-box">
-    <div class="deadline-label">Grant Application Deadline</div>
-    <div class="deadline-date">Wednesday, 15 April 2026 · 3pm</div>
-  </div>
-</div>
-
-<!-- ——— FOOTER ——— -->
-<footer>
-  <div class="foot-left">
-    EKO Climate Futures · Seasons of Change 2026–2029<br>
-    Creative Climate Action Fund III · Creative Ireland Programme
-  </div>
-  <div class="foot-right">
-    Lead: The Civic Theatre · Tallaght<br>
-    Creative Technology: EKO Project
-  </div>
-</footer>
-
-<script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.classList.add('visible');
-        }, 60);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08 });
-  reveals.forEach(el => observer.observe(el));
-</script>
 </body>
 </html>
